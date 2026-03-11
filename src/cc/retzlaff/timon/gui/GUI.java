@@ -138,7 +138,7 @@ public class GUI {
 
         @Override
         public void mouseReleased(MouseEvent e) {
-            Point location = e.getLocationOnScreen();
+            Point location = e.getPoint();
             Element clicked = null;
             for (var element : elementToComponent.keySet()) {
                 Rectangle boundingBox = new Rectangle(element.getX(), element.getY(), element.getWidth(), element.getHeight());
@@ -164,7 +164,7 @@ public class GUI {
         }
     }
 
-    private class MyPanel extends JPanel {
+    private static class MyPanel extends JPanel {
         private final Element element;
 
         public MyPanel(Element element) {
