@@ -45,7 +45,7 @@ public abstract class Model {
      * Called once per frame to update the application state.
      *
      * <p>This method is invoked by the GUI's rendering loop approximately
-     * every 20 milliseconds (50 FPS). Implement this method to update
+     * 60 times per second. Implement this method to update
      * your application's data and logic.</p>
      */
     public abstract void nextFrame();
