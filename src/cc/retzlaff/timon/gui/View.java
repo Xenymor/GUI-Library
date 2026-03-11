@@ -64,9 +64,9 @@ public final class View {
      * <p>The element will be rendered and can receive click events once
      * the GUI is created.</p>
      *
-     * @param button the Element to add to this View
+     * @param element the Element to add to this View
      */
-    public void addElement(Element button) {
-        elements.add(button);
+    public void addElement(Element element) {
+        elements.add(element);
     }
 }
