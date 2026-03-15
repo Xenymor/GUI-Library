@@ -29,6 +29,7 @@ public class Element {
 
     private final Image image;
     private final String name;
+    private final int zIndex;
     private int x;
     private int y;
     private int width;
@@ -58,6 +59,33 @@ public class Element {
 
         targetX = x;
         targetY = y;
+
+        zIndex = 0;
+    }
+
+    /**
+     * Creates a new Element with the specified position, dimensions, image, and name.
+     *
+     * @param startX the initial x-coordinate in pixels
+     * @param startY the initial y-coordinate in pixels
+     * @param width  the width of the element in pixels
+     * @param height the height of the element in pixels
+     * @param image  the image to display for this element
+     * @param name   a unique identifier for this element, used in click handling
+     * @param zIndex the z-index of this element, determining its rendering order (higher values are rendered on top)
+     */
+    public Element(int startX, int startY, int width, int height, Image image, String name, int zIndex) {
+        this.width = width;
+        this.height = height;
+        this.image = image;
+        this.x = startX;
+        this.y = startY;
+        this.name = name;
+        this.zIndex = zIndex;
+
+        targetX = x;
+        targetY = y;
+
     }
 
     /**
@@ -126,6 +154,25 @@ public class Element {
     }
 
     /**
+     * Sets the position of this element immediately, without animation.
+     *
+     * <p>Both the current position and the movement target are updated to the
+     * given coordinates, effectively cancelling any ongoing movement animation
+     * started by {@link #move(int, int, float)}.</p>
+     *
+     * @param x the new x-coordinate in pixels
+     * @param y the new y-coordinate in pixels
+     * @see #move(int, int, float)
+     */
+    public void setPosition(int x, int y) {
+        this.x = x;
+        this.y = y;
+
+        this.targetX = x;
+        this.targetY = y;
+    }
+
+    /**
      * Returns the width of this element.
      *
      * @return the width in pixels
@@ -190,5 +237,9 @@ public class Element {
             x = (int) (x + dx * factor);
             y = (int) (y + dy * factor);
         }
+    }
+
+    public int getZIndex() {
+        return zIndex;
     }
 }

@@ -69,4 +69,20 @@ public final class View {
     public void addElement(Element element) {
         elements.add(element);
     }
+
+    public List<Element> getElements() {
+        return new ArrayList<>(elements);
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public String getTitle() {
+        return title;
+    }
 }

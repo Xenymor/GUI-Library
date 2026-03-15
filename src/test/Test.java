@@ -16,11 +16,9 @@ public class Test {
 
         Image tux = ImageIO.read(new FileImageInputStream(new File("data/Tux.png")));
 
-        Element test = new Element(0, 0, 400, 400, tux, "Tux");
+        Element test = new Element(0, 0, 400, 400, tux, "Tux", 1);
 
         view.addElement(test);
-
-        test.move(200, 100, 4);
 
         GUI gui = new GUI(
                 model,
@@ -28,7 +26,7 @@ public class Test {
                 view
         );
 
-        Thread.sleep(3000);
+        Thread.sleep(10_000);
         gui.quit();
     }
 }

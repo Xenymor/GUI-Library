@@ -5,7 +5,9 @@ import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -39,6 +41,7 @@ public class GUI {
 
     private final Map<Element, Component> elementToComponent;
     private final Map<Component, Element> componentToElement;
+    private final List<Component> components = new ArrayList<>();
 
     /**
      * Creates a new GUI instance and displays the window.
@@ -75,6 +78,13 @@ public class GUI {
         window.add(panel);
         elementToComponent.put(element, panel);
         componentToElement.put(panel, element);
+        components.add(panel);
+
+        components.sort((c1, c2) -> {
+            Element e1 = componentToElement.get(c1);
+            Element e2 = componentToElement.get(c2);
+            return Integer.compare(e1.getZIndex(), e2.getZIndex());
+        });
     }
 
     /**
