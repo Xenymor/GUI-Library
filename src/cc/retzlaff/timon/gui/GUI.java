@@ -114,9 +114,8 @@ public class GUI {
             gfx.setColor(Color.WHITE);
             gfx.fillRect(0, 0, getWidth(), getHeight());
 
-            for (var entry : componentToElement.entrySet()) {
-                Component component = entry.getKey();
-                Element element = entry.getValue();
+            for (Component component : components) {
+                Element element = componentToElement.get(component);
                 if (element.isEnabled()) {
                     component.paint(gfx);
                 }
