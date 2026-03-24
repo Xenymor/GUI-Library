@@ -5,10 +5,8 @@ import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.image.BufferedImage;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.*;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -156,10 +154,7 @@ public class GUI {
                     break;
                 }
             }
-            if (clicked == null) {
-                controller.clicked(new Element(e.getX(), e.getY(), 0, 0, null, null));
-            }
-            controller.clicked(clicked);
+            controller.clicked(Objects.requireNonNullElseGet(clicked, () -> new Element(e.getX(), e.getY(), 0, 0, null, null)));
         }
 
         @Override

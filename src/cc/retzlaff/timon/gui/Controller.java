@@ -57,7 +57,7 @@ public abstract class Controller {
      * <p>Implement this method to handle mouse click events on elements.
      * Use {@link Element#getName()} to identify which element was clicked.</p>
      *
-     * @param clicked the Element that was clicked
+     * @param clicked the Element that was clicked or if none was clicked an element containing the clicks position
      */
     public abstract void clicked(Element clicked);
 }

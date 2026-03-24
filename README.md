@@ -154,11 +154,13 @@ int getWidth(), getHeight()
 String getName()
 Image getImage()
 boolean isEnabled()
+int getZIndex()
 
 // Setter
 void setWidth(int width)
 void setHeight(int height)
 void setActive(boolean active)
+void setPosition(int x, int y) 
 
 // Animation
 void move(int x, int y, float speed)
@@ -194,7 +196,7 @@ public class MeinController extends Controller {
     @Override
     public void clicked(Element clicked) {
         // Klick-Events behandeln
-        if (clicked.getName().equals("startButton")) {
+        if (clicked.getName() != null && clicked.getName().equals("startButton")) {
             System.out.println("Start geklickt!");
         }
     }

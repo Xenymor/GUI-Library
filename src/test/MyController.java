@@ -12,7 +12,7 @@ public class MyController extends Controller {
 
     @Override
     public void clicked(Element clicked) {
-        if (clicked.getName().equals("Tux")) {
+        if (clicked.getName() != null && clicked.getName().equals("Tux")) {
             clicked.setActive(false);
         }
     }
