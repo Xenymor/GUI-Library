@@ -157,7 +157,7 @@ public class GUI {
                 }
             }
             if (clicked == null) {
-                return;
+                controller.clicked(new Element(e.getX(), e.getY(), 0, 0, null, null));
             }
             controller.clicked(clicked);
         }
